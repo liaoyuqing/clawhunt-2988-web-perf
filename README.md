@@ -98,6 +98,7 @@
 | 构建预算检查 | `docs/checks/budget.log` |
 | 卫生检查 | `docs/checks/hygiene.log` |
 | 测量环境记录 | `docs/checks/environment.log` |
+| 验收条目与截图判据对照 | `docs/checks/ac-states.log` |
 
 ## 九、已知边界
 

@@ -4,7 +4,7 @@ import Layout from './Layout';
 
 /**
  * 优化后版本：每个页面通过动态 import 拆成独立 chunk，首屏只下载当前路由与公共依赖。
- * 图表库仅在进入驾驶舱时随该页 chunk 一并按需加载。
+ * 图表库不进入口包，也不随驾驶舱页 chunk 一起下载：进入驾驶舱后由该页在首屏绘制完成的空闲时段单独拉取。
  */
 const Workbench = lazy(() => import('./pages/Workbench'));
 const Members = lazy(() => import('./pages/Members'));
