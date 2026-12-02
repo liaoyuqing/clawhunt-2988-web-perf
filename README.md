@@ -43,7 +43,7 @@
 | --- | --- | --- |
 | `npm test` | 25 个 Vitest 用例：金额格式化与排序汇总、虚构数据集不变量、四个页面渲染与筛选交互、优化改动静态校验 | `Tests 25 passed (25)` |
 | `npm run typecheck` | 全量 TypeScript 严格模式类型检查 | 无输出，退出码 0 |
-| `npm run budget:check` | 构建产物预算：入口包体积、路由 chunk 数量、图表 chunk 体积、WebP 与 PNG 对应关系、字体子集体积、懒加载与宽高声明 | `预算检查 9/9 通过` |
+| `npm run budget:check` | 构建产物预算：入口包体积、路由 chunk 数量、图表 chunk 体积与独立性、WebP 与 PNG 对应关系、字体子集体积、懒加载与宽高声明 | `预算检查 10/10 通过` |
 | `npm run check:hygiene` | 交付卫生扫描：平台凭据前缀、鉴权头字面量、回环地址、40 位提交哈希、待办标记与示例性文字 | `扫描文件 N 个，命中 0 处` |
 
 原始输出见 `docs/checks/`：`test.log`、`typecheck.log`、`build.log`、`budget.log`、`hygiene.log`。
@@ -52,8 +52,8 @@
 
 | 优化项 | 优化前 | 优化后 | 代码位置 |
 | --- | --- | --- | --- |
-| 路由级代码分割 | 四个页面在 `App.tsx` 同步 import，与 echarts 一起打成 `index-*.js` 1,214.03 kB（gzip 403.65 kB） | `React.lazy` + `Suspense`，入口降到 167.89 kB（gzip 55.06 kB），四个路由各自成 chunk | `apps/optimized/src/App.tsx` |
-| 图表库按需加载 | `import * as echarts from 'echarts'` 整包进首屏 | `echarts/core` + 只注册折线/柱状/饼图与必要组件，随驾驶舱 chunk 单独下发，其他页面不下载 | `apps/optimized/src/charts/register.ts`、`apps/optimized/src/pages/Cockpit.tsx` |
+| 路由级代码分割 | 四个页面在 `App.tsx` 同步 import，与 echarts 一起打成 `index-*.js` 1,188.11 kB（gzip 394 kB） | `React.lazy` + `Suspense`，入口降到 164.03 kB（gzip 54 kB），四个路由各自成 chunk | `apps/optimized/src/App.tsx` |
+| 图表库按需加载 | `import * as echarts from 'echarts'` 整包进首屏 | `echarts/core` + 只注册折线/柱状/饼图与必要组件，独立成 509.33 kB 的图表 chunk，驾驶舱页首屏绘制完成后的空闲时段才下载，其他三个页面完全不下载 | `apps/optimized/src/charts/register.ts`、`apps/optimized/src/charts/ChartPanel.tsx`、`apps/optimized/src/pages/Cockpit.tsx` |
 | 图片 WebP + 懒加载 | 5 张 PNG 原图（合计约 4.0 MB）与 12 张 512 见方 PNG 商标原图（合计约 4.6 MB），无尺寸声明、无懒加载 | 同一批图改为 WebP（合计约 0.23 MB），首屏图声明宽高并 `decoding=async`，首屏以下声明 `loading=lazy` | `apps/optimized/src/pages/Site.tsx`、`Members.tsx`、`Workbench.tsx` |
 | 字体子集化 | 覆盖 GB2312 一级字库的整包 woff2，714 kB | 只保留页面实际用字的子集 woff2，96 kB，`<link rel=preload>` 提前加载，`font-display: swap` | `apps/*/public/assets/fonts/`、`apps/optimized/index.html` |
 
