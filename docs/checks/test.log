@@ -1,0 +1,40 @@
+﻿# npm test（Vitest）
+
+> clawhunt-2988-web-perf@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v2.1.9 E:/AI接单/Clawhunt-4/delivery/work/2988/repo
+
+ ✓ tests/data.test.ts > 虚构数据集 > 会员数量为 120 且编号唯一
+ ✓ tests/data.test.ts > 虚构数据集 > 金额字段是整数分
+ ✓ tests/data.test.ts > 虚构数据集 > 等级与状态取值在枚举范围内
+ ✓ tests/data.test.ts > 虚构数据集 > 固定种子可复现
+ ✓ tests/data.test.ts > 虚构数据集 > 驾驶舱月度数据为 12 个月且使用率单调上行
+ ✓ tests/data.test.ts > 虚构数据集 > 官网卡片与统计项数量固定
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 优化后使用路由级动态 import
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 优化前是同步引入四个页面
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 图表库按需注册，只引入三种图表
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 优化前整包引入图表库
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 优化后图片为 WebP 且声明尺寸
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 优化前图片为 PNG 且未懒加载
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 优化后预加载字体子集
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 会员商标图使用 WebP 并懒加载
+ ✓ tests/optimization.test.ts > 优化改动静态校验 > 会员商标图在优化前为 PNG 且无懒加载
+ ✓ tests/format.test.ts > 金额与指标格式化 > 把分换算成带千分位的元
+ ✓ tests/format.test.ts > 金额与指标格式化 > 万元口径保留一位小数
+ ✓ tests/format.test.ts > 金额与指标格式化 > 百分比与日期按中文口径输出
+ ✓ tests/format.test.ts > 会员排序与汇总 > 先按等级再按营收降序
+ ✓ tests/format.test.ts > 会员排序与汇总 > 排序不修改入参
+ ✓ tests/format.test.ts > 会员排序与汇总 > 汇总营收、工位、续约率与平均营收
+ ✓ tests/pages.test.tsx > 页面渲染 > 工作台首页渲染标题与待办
+ ✓ tests/pages.test.tsx > 页面渲染 > 会员列表默认展示 12 行
+ ✓ tests/pages.test.tsx > 页面渲染 > 会员列表按等级筛选后行数下降
+ ✓ tests/pages.test.tsx > 页面渲染 > 官网首页渲染主标题与三张卡片
+
+ Test Files  4 passed (4)
+      Tests  25 passed (25)
+   Start at  14:58:20
+   Duration  4.17s (transform 217ms, setup 666ms, collect 420ms, tests 358ms, environment 1.97s, prepare 405ms)
+
+exit=0

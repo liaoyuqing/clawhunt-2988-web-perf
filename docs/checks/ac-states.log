@@ -1,0 +1,30 @@
+# 验收条目与证据对照（机器可读）
+
+字段：条目 | 检查项 | 期望值 | 实测值 | 证据文件
+生成方式：数值由 docs/lighthouse/summary.json 与构建产物实测，非人工填写。
+AC1 | 工作台首页优化前 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 74 | docs/lighthouse/before/workbench.report.html + .report.json
+AC1 | 工作台首页优化后 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 99 | docs/lighthouse/after/workbench.report.html + .report.json
+AC1 | 会员列表优化前 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 99 | docs/lighthouse/before/members.report.html + .report.json
+AC1 | 会员列表优化后 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 99 | docs/lighthouse/after/members.report.html + .report.json
+AC1 | 管理驾驶舱优化前 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 97 | docs/lighthouse/before/cockpit.report.html + .report.json
+AC1 | 管理驾驶舱优化后 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 95 | docs/lighthouse/after/cockpit.report.html + .report.json
+AC1 | 官网首页优化前 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 75 | docs/lighthouse/before/site.report.html + .report.json
+AC1 | 官网首页优化后 Lighthouse 报告 | 存在 HTML+JSON | 存在，性能分 98 | docs/lighthouse/after/site.report.html + .report.json
+AC2 | 官网首页移动端性能分 | 不低于 85 | 98（优化前 75） | docs/lighthouse/after/site.report.json 的 categories.performance.score = 0.98
+AC3 | 工作台首页 LCP | 小于 2500 毫秒 | 2100 毫秒（优化前 11300 毫秒） | docs/lighthouse/after/workbench.report.json 的 audits[largest-contentful-paint].numericValue = 2100
+交付物 | 性能测量报告 | 优化前后对比报告 | docs/perf-report.md（由 summary.json 生成，8 次测量） | docs/perf-report.md
+交付物 | 优化改动 · 路由级代码分割 | 入口包显著小于单包 | 入口 164.0 kB，优化前单包 1188.1 kB | apps/optimized/src/App.tsx、docs/checks/budget.log
+交付物 | 优化改动 · 图表库按需加载 | 图表库不进首屏包 | 图表独立 chunk 509.3 kB，空闲期下载 | apps/optimized/src/charts/ChartPanel.tsx、apps/optimized/src/pages/Cockpit.tsx
+交付物 | 优化改动 · 图片 WebP 与懒加载 | 图片体积大幅下降 | 17 张 PNG 8491.7 kB → 17 张 WebP 225.8 kB | apps/optimized/src/pages/Site.tsx、Members.tsx、docs/checks/budget.log
+交付物 | 优化改动 · 字体子集化 | 字体体积大幅下降 | 714.7 kB → 96.4 kB | apps/optimized/public/assets/fonts/、docs/checks/budget.log
+交付物 | 前后对比截图 | 4 个页面 × 前后各 1 张 | 8 张，均为 1280×900 | docs/screenshots/before-*.png、docs/screenshots/after-*.png
+截图判据 | 工作台首页优化前截图 | 页面可见，横幅图为大图 | 1280×900，含顶部导航、横幅、四张指标卡 | docs/screenshots/before-workbench.png
+截图判据 | 工作台首页优化后截图 | 页面可见，布局与优化前一致 | 1280×900，版式与优化前一致，横幅图为 WebP | docs/screenshots/after-workbench.png
+截图判据 | 会员列表优化前截图 | 表格含商标列 | 1280×900，表格首列显示 32 像素商标图 | docs/screenshots/before-members.png
+截图判据 | 会员列表优化后截图 | 表格版式一致 | 1280×900，与优化前同版式，商标图为 WebP | docs/screenshots/after-members.png
+截图判据 | 管理驾驶舱优化前截图 | 三块图表可见 | 1280×900，折线图、柱状图、饼图均已绘制 | docs/screenshots/before-cockpit.png
+截图判据 | 管理驾驶舱优化后截图 | 三块图表可见 | 1280×900，同上，图表由独立 chunk 渲染完成 | docs/screenshots/after-cockpit.png
+截图判据 | 官网首页优化前截图 | 首屏含大图 | 1280×900，首屏图未被压缩 | docs/screenshots/before-site.png
+截图判据 | 官网首页优化后截图 | 首屏含大图，宽高比正确 | 1280×900，首屏图为 WebP，比例与优化前一致 | docs/screenshots/after-site.png
+对接点 | S2-WB 接口桩 | README 写明对接点 | README 第七节列出四个页面与替换接口的对应关系 | README.md
+可运行性 | 安装、类型检查、测试、构建 | 全部退出码 0 | npm test 25 通过、typecheck 退出码 0、build 退出码 0、预算检查 10/10 | docs/checks/test.log、typecheck.log、build.log、budget.log

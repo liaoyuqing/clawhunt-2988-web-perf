@@ -1,0 +1,63 @@
+﻿# npm run build（tsc -b + vite build ×2）
+
+> clawhunt-2988-web-perf@1.0.0 build
+> npm run build:baseline && npm run build:optimized
+
+
+> clawhunt-2988-web-perf@1.0.0 build:baseline
+> vite build --config apps/baseline/vite.config.ts
+
+vite v5.4.21 building for production...
+transforming...
+node.exe : 
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/before/assets/fonts/noto-sans-sc-full.woff2 referenced in /before/assets/fonts/noto-sans-sc-full.woff2 didn't resolve 
+at build time, it will remain unchanged to be resolved at runtime
+✓ 597 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.56 kB │ gzip:   0.43 kB
+dist/assets/index-B8bceZiJ.css      6.36 kB │ gzip:   1.99 kB
+dist/assets/index-BI2RXWBU.js   1,214.21 kB │ gzip: 403.72 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-m
+anualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.93s
+
+> clawhunt-2988-web-perf@1.0.0 build:optimized
+> vite build --config apps/optimized/vite.config.ts
+
+vite v5.4.21 building for production...
+transforming...
+
+/after/assets/fonts/noto-sans-sc-subset.woff2 referenced in /after/assets/fonts/noto-sans-sc-subset.woff2 didn't resolv
+e at build time, it will remain unchanged to be resolved at runtime
+✓ 597 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       0.78 kB │ gzip:   0.58 kB
+dist/assets/index-YHCaSJ5V.css        6.50 kB │ gzip:   2.03 kB
+dist/assets/format-DGrjg_OK.js        0.96 kB │ gzip:   0.54 kB
+dist/assets/Site-C_xagOng.js          1.54 kB │ gzip:   0.83 kB
+dist/assets/Cockpit-BhJKd9ZW.js       1.59 kB │ gzip:   0.80 kB
+dist/assets/Members-DmuHzDBa.js       2.39 kB │ gzip:   1.11 kB
+dist/assets/Workbench-DqcKj8Et.js     2.60 kB │ gzip:   1.04 kB
+dist/assets/data-DGG9UZmL.js          3.25 kB │ gzip:   2.14 kB
+dist/assets/index-Bf5y1jpa.js       167.90 kB │ gzip:  55.07 kB
+dist/assets/ChartPanel-CCmMmldL.js  520.89 kB │ gzip: 175.85 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-m
+anualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.23s
+exit=0

@@ -1,0 +1,18 @@
+﻿# 测量与运行环境记录（由命令实测生成）
+
+记录时间（UTC）：2026-12-02T06:59:04Z
+操作系统：Microsoft Windows 11 专业版 / 10.0.26300.0
+Node.js：v26.13.1
+npm：11.20.0
+Lighthouse：13.6.0
+Chromium 版本：159.0.8154.6
+Chromium 路径：C:\Users\Administrator\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe
+本地服务：node tools/serve.mjs，访问别名解析到本机回环（公共 DNS 中的保留测试域名）
+测量参数：--only-categories=performance --form-factor=mobile --screenEmulation.mobile --throttling-method=simulate
+测量轮次：同一构建连续测 5 轮，正文采用第 5 轮（每轮 before/after 各 4 页）
+
+## 说明
+
+本机未安装 Google Chrome，测量与截图使用 Playwright 自带的 Chromium（版本见上）；Lighthouse 通过 CHROME_PATH 指定该可执行文件。
+所有分数来自 docs/lighthouse/*.report.json 的 categories.performance.score，未做手工调整。
+浏览器 UA：

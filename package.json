@@ -1,0 +1,42 @@
+{
+  "name": "clawhunt-2988-web-perf",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "会员空间平台 工作台与官网首屏性能优化对照工程（优化前 / 优化后）",
+  "scripts": {
+    "dev:baseline": "vite --config apps/baseline/vite.config.ts",
+    "dev:optimized": "vite --config apps/optimized/vite.config.ts",
+    "build": "npm run build:baseline && npm run build:optimized",
+    "build:baseline": "vite build --config apps/baseline/vite.config.ts",
+    "build:optimized": "vite build --config apps/optimized/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --reporter=verbose",
+    "budget:check": "node tools/check-budget.mjs",
+    "serve": "node tools/serve.mjs",
+    "perf:lighthouse": "node tools/lighthouse.mjs",
+    "perf:shots": "node tools/screenshot.mjs",
+    "check:hygiene": "node tools/check-hygiene.mjs"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.5.0",
+    "@testing-library/react": "^16.0.1",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22.7.4",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.2",
+    "jsdom": "^25.0.1",
+    "lighthouse": "^13.6.0",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8",
+    "vitest": "^2.1.2"
+  }
+}

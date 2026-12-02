@@ -1,0 +1,14 @@
+﻿# node tools/check-budget.mjs（构建产物预算）
+PASS  optimized 入口 JS 已拆分（gzip < 80KB）   gzip=54KB
+PASS  baseline 为单包（gzip > 300KB）         gzip=394KB
+PASS  optimized 存在 4 个路由 chunk           Cockpit-BhJKd9ZW.js,Members-DmuHzDBa.js,Site-C_xagOng.js,Workbench-DqcKj8Et.js
+PASS  图表库单独成 chunk（> 100KB gzip，不与路由共享）  ChartPanel-CCmMmldL.js 172KB gzip
+PASS  驾驶舱页面主体 chunk 不含图表库（< 40KB gzip）   Cockpit-BhJKd9ZW.js 1KB gzip
+PASS  优化后图片均为 WebP 且与 PNG 一一对应           17 个 webp / 17 个 png
+PASS  WebP 总体积下降到 PNG 的 1/5 以下           webp=226KB png=8492KB
+PASS  字体子集体积小于整包 1/4                     subset=96KB full=715KB
+PASS  官网首页图片使用懒加载                        loading=lazy 出现 1 次
+PASS  官网首屏图声明了显式宽高                       width/height 成对出现
+
+预算检查 10/10 通过
+exit=0

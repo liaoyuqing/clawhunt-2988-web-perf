@@ -1,0 +1,6 @@
+﻿# npm run typecheck（tsc --noEmit）
+
+> clawhunt-2988-web-perf@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+exit=0

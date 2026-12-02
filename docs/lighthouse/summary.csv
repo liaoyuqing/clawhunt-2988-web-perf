@@ -1,0 +1,9 @@
+variant,page,score,lcp,tbt,cls,speed-index,total-bytes
+before,workbench,74,11.3 s,120 ms,0,0.8 s,Total size was 1,954 KiB
+before,members,99,0.8 s,100 ms,0,0.8 s,Total size was 4,094 KiB
+before,cockpit,97,0.8 s,190 ms,0,2.3 s,Total size was 1,112 KiB
+before,site,75,20.3 s,90 ms,0,0.8 s,Total size was 4,293 KiB
+after,workbench,99,2.1 s,0 ms,0,0.8 s,Total size was 187 KiB
+after,members,99,2.2 s,10 ms,0,0.8 s,Total size was 165 KiB
+after,cockpit,95,2.1 s,220 ms,0,1.9 s,Total size was 330 KiB
+after,site,98,2.3 s,0 ms,0,0.8 s,Total size was 346 KiB

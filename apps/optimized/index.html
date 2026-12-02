@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会员空间平台 · 工作台（优化后）</title>
+    <meta name="description" content="会员空间平台前端首屏性能对照样例：优化后版本" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/after/assets/favicon.svg" type="image/svg+xml" />
+    <!-- 优化后：只预加载首屏字体子集（各页共用的关键资源），图片按路由自行加载 -->
+    <link rel="preload" href="/after/assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
